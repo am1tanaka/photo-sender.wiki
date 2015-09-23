@@ -9,14 +9,34 @@ heroku login
 - photo-senderリポジトリをクローン
 
 # Expressプロジェクトの作成
-Herokuにデプロイするための環境がある。簡単なのは https://github.com/heroku/node-js-getting-started.git か、 https://github.com/heroku/heroku-buildpack-nodejs.git をクローンする。今回はシンプルなExpressのEJSプロジェクトなので、チュートリアルと同じくGetting Startedをもとに構築する。
-
-- webブラウザーで https://github.com/heroku/node-js-getting-started.git を開く
-- [Download ZIP]を押してZIPでダウンロードして解凍
-- 解凍フォルダー内のREADME.md以外をphoto-senderフォルダーにコピー
+- photo-senderのクローン先の親のフォルダーを開く
+- 以下でexpressのejsプロジェクトを作成
+```
+express -e photo-sender
+```
+- README.mdとLICENSEファイルがあるので上書き確認が表示されるのでyで進める
 - photo-senderフォルダーにcdする
 ```
 cd photo-sender
+```
+- photo-senderフォルダーをAtomなどで開く
+- photo-senderフォルダー内に新規に「.gitignore」というファイルを作成して以下を記載して保存
+```
+.DS_Store
+.env
+node_modules
+Dockerfile
+docker-compose.yml
+```
+- Herokuの起動用のファイルを作成するので、photo-senderフォルダー内に新規に「Procfile」というファイルを作成
+- 以下を入力して保存
+```
+web: npm start
+```
+- 以上の変更をgitに登録してコミットしておく
+```
+git add .
+git commit -m 'コミットメッセージ。macは半角英数の方が無難'
 ```
 
 # HerokuのDeploy設定を作成する
@@ -34,13 +54,6 @@ heroku rename 新しい名前
 ```
 
 # herokuにデプロイする
-- 必要なファイルをgitに追加してコミットする
-- 以下で追加されたファイルリストを取得
-```
-git status
-```
-- git add ファイル名で、追加されたり更新されたファイルを登録する
-- git commit -m 'メッセージ' でコミット
 - 以下のコマンドでデプロイする
 ```
 git push heroku master
@@ -65,13 +78,16 @@ npm install
 ```
 heroku local web
 ```
+- localhost:5000 をブラウザーで開く
+- 終了するには[Ctrl]+[C]
+
 
 # 修正を反映
-- 以下の流れで実行
 ```
 git add .
 git commit -m 'コミットメッセージ'
 git push heroku master
+heroku ps:scale web=1
 heroku open
 ```
 
