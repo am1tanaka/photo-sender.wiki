@@ -31,6 +31,27 @@ npm install sendgrid --save
 ## IDとパスワードを設定
 - heroku config:get SENDGRID_USERNAMEとheroku config:get SENDGRID_PASSWORDで確認した設定を、.envに書く
 
+## 添付
+- sendのオプションにfilesを追加する
+```
+    var sendgrid  = require('sendgrid')(process.env.SENDGRID_USERNAME, process.env.SENDGRID_PASSWORD);
+    sendgrid.send({
+      to:       process.env.SENDTO,
+      from:     '送信元',
+      subject:  subject,
+      text:     body,
+      files: [
+        {
+          filename: 'ファイル名',
+          contentType: <MIMETYPE>,
+          path: <添付するファイルのパス>
+        }
+      ]
+    }, function(err, json) {
+      if (err) {console.log(err); return next(err);}
+    }
+```
+
 # テスト
 - Express単体では動作しない。heroku local webで起動して、localhost:5000で実行する
 
